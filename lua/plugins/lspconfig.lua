@@ -88,16 +88,12 @@ return {
                 cmd = { binaries.ruff, "server" },
             })
             vim.lsp.enable("pyright")
+            vim.lsp.enable("ruff")
 
             vim.lsp.config("gopls", {
                 cmd = { binaries.gopls },
             })
             vim.lsp.enable("gopls")
-
-            vim.lsp.config("slint_lsp", {
-                cmd = { binaries.slint_lsp },
-            })
-            vim.lsp.enable("slint_lsp")
 
             vim.lsp.config("cmake", {
                 cmd = { binaries.cmake_language_server },

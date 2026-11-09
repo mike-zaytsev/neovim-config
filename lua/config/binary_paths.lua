@@ -12,7 +12,6 @@
 ---@field rust_analyzer string
 ---@field ruff string
 ---@field texlab string
----@field slint_lsp string
 ---@field vscode_css string
 ---@field vscode_html string
 ---@field vscode_json string
