@@ -56,7 +56,18 @@ let
     markdown = tree-sitter-markdown;
     hyprlang = tree-sitter-hyprlang;
     yaml = tree-sitter-yaml;
-    nix = numtide-tree-sitter-nix.packages.${system}.tree-sitter-nix;
+    nix = numtide-tree-sitter-nix.packages.${system}.tree-sitter-nix.overrideAttrs (
+      old:
+      let
+        oldEnv = old.env or { };
+      in
+      {
+        dontStrip = true;
+        env = oldEnv // {
+          NIX_CFLAGS_COMPILE = toString (oldEnv.NIX_CFLAGS_COMPILE or "") + " -g";
+        };
+      }
+    );
     json = tree-sitter-json;
   };
 in

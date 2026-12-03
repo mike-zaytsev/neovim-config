@@ -28,7 +28,10 @@
       mkNeovim =
         system:
         let
-          pkgs = import nixpkgs { inherit system; };
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = [ (import ./nix/debug-overlay.nix) ];
+          };
 
           appName = "nvim-flake";
 
