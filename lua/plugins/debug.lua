@@ -1,5 +1,71 @@
 local binaries = require "config.binary_paths"
 
+local function select_executable(file_filter)
+    local co = coroutine.running()
+    assert(co, "must be running in coroutine")
+
+    local cwd = vim.fn.getcwd()
+
+    local function finish(prompt_bufnr, value)
+        require("telescope.actions").close(prompt_bufnr)
+        coroutine.resume(co, value)
+    end
+
+    local picker = require("telescope.pickers").new({
+        prompt_title = "Select executable",
+        cwd = cwd,
+    }, {
+        finder = require("telescope.finders").new_oneshot_job({
+            "fd",
+            "--type",
+            "x",
+            "--hidden",
+            "--exclude",
+            ".git",
+        }, {
+            cwd = cwd,
+            entry_maker = function(line)
+                local path = line
+                if path:sub(1, 1) ~= "/" then
+                    path = vim.fs.normalize(vim.fs.joinpath(cwd, path))
+                end
+                return {
+                    value = path,
+                    display = line,
+                    ordinal = line,
+                    path = path,
+                }
+            end,
+        }),
+        sorter = require("telescope.sorters").get_generic_fuzzy_sorter(),
+        previewer = false,
+        attach_mappings = function(prompt_bufnr, map)
+            local actions = require("telescope.actions")
+            local action_state = require("telescope.actions.state")
+
+            actions.select_default:replace(function()
+                local selection = action_state.get_selected_entry()
+                local path = selection and selection.value or nil
+                if path and file_filter and not file_filter(path, vim.fn.getftype(path)) then
+                    path = nil
+                end
+                finish(prompt_bufnr, path)
+            end)
+
+            local cancel = function()
+                finish(prompt_bufnr, nil)
+            end
+            map("i", "<Esc>", cancel)
+            map("n", "<Esc>", cancel)
+
+            return true
+        end,
+    })
+    picker:find()
+
+    return coroutine.yield()
+end
+
 return {
     {
         "mfussenegger/nvim-dap",
@@ -13,8 +79,11 @@ return {
             }
 
             local check_executable = function(filepath, type)
-                local stat_results = vim.system({ "stat", "--format", "%A", filepath }):wait()
-                return string.find(stat_results.stdout, "x") and type == "file"
+                local stat_results = vim.system({ binaries.stat, "--format", "%A", filepath }):wait()
+                if stat_results.code ~= 0 then
+                    return false
+                end
+                return stat_results.stdout:sub(4, 4) == "x" and type == "file"
             end
 
             local args = {}
@@ -30,8 +99,7 @@ return {
             local cpp_config = {}
             setmetatable(cpp_config, {
                 __call = function()
-                    local file_selector = require("custom.select-file").select_file
-                    local executable = file_selector(check_executable)
+                    local executable = select_executable(check_executable)
                     if executable == nil then
                         return { program = dap.ABORT }
                     end

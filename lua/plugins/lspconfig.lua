@@ -75,12 +75,6 @@ return {
             })
             vim.lsp.enable("lua_ls")
 
-            vim.g.rustaceanvim = {
-                server = {
-                    cmd = { binaries.rust_analyzer },
-                }
-            }
-
             vim.lsp.config("pyright", {
                 cmd = { binaries.pyright, "--stdio" },
             })
@@ -100,10 +94,10 @@ return {
             })
             vim.lsp.enable("cmake")
 
-            vim.lsp.config("nil_ls", {
-                cmd = { binaries.nil_ls },
+            vim.lsp.config("nixd", {
+                cmd = { binaries.nixd },
             })
-            vim.lsp.enable("nil_ls")
+            vim.lsp.enable("nixd")
 
             vim.lsp.config("texlab", {
                 cmd = { binaries.texlab },
@@ -133,14 +127,5 @@ return {
 
             vim.diagnostic.config({ virtual_text = true })
         end,
-    },
-    {
-        {
-            "jedrzejboczar/exrc.nvim",
-            dependencies = { "neovim/nvim-lspconfig" }, -- (optional)
-            config = true,
-            opts = { --[[ your config ]]
-            },
-        },
     },
 }

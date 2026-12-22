@@ -70,12 +70,16 @@
             gnutar
             ripgrep
             tree-sitter
+            ninja
           ];
           runtimeEnv = {
             NVIM_APPNAME = appName;
-            XDG_CONFIG_HOME = configHome;
           };
           text = ''
+            if [ -n "''${XDG_CONFIG_HOME:-}" ]; then
+              export NVIM_ORIG_XDG_CONFIG_HOME="$XDG_CONFIG_HOME"
+            fi
+            export XDG_CONFIG_HOME=${configHome}
             exec ${pkgs.neovim}/bin/nvim "$@"
           '';
         };

@@ -54,6 +54,7 @@ let
     typescript = tree-sitter-typescript;
     vim = tree-sitter-vim;
     markdown = tree-sitter-markdown;
+    markdown_inline = tree-sitter-markdown-inline;
     hyprlang = tree-sitter-hyprlang;
     yaml = tree-sitter-yaml;
     nix = numtide-tree-sitter-nix.packages.${system}.tree-sitter-nix;
