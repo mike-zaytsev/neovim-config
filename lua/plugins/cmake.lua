@@ -1,9 +1,10 @@
-local binaries = require "config.binary_paths"
-
 return {
     "Civitasv/cmake-tools.nvim",
     opts = {
-        cmake_command = binaries.cmake,
+        -- Use cmake from the ambient PATH: the nixpkgs cmake is patched for NixOS
+        -- purity (strips /usr, /usr/local, /opt default search paths), which breaks
+        -- system-header discovery (e.g. X11) on non-NixOS hosts.
+        cmake_command = "cmake",
         cmake_regenerate_on_save = true,
         cmake_generate_options = {
             "-DCMAKE_EXPORT_COMPILE_COMMANDS=1",

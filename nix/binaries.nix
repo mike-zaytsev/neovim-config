@@ -1,12 +1,13 @@
 {
   pkgs,
   appName,
+  blink-cmp-plugin,
 }:
 pkgs.writeTextDir "${appName}/lua/config/nix_paths.lua" ''
   return {
+      blink_dir = "${blink-cmp-plugin}",
       clangd = "${pkgs.clang-tools}/bin/clangd",
       cmake_language_server = "${pkgs.cmake-language-server}/bin/cmake-language-server",
-      cmake = "${pkgs.cmake}/bin/cmake",
       gopls = "${pkgs.gopls}/bin/gopls",
       lldb_dap = "${pkgs.lldb}/bin/lldb-dap",
       lua_ls = "${pkgs.lua-language-server}/bin/lua-language-server",

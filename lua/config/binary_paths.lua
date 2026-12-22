@@ -1,7 +1,7 @@
 ---@class BinaryPaths
+---@field blink_dir string
 ---@field clangd string
 ---@field cmake_language_server string
----@field cmake string
 ---@field gopls string
 ---@field lldb_dap string
 ---@field lua_ls string

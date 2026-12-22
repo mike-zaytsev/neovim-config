@@ -7,6 +7,9 @@
       url = "github:numtide/tree-sitter-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    blink-cmp = {
+      url = "github:Saghen/blink.cmp/v1.10.2";
+    };
   };
 
   outputs =
@@ -14,6 +17,7 @@
       self,
       nixpkgs,
       numtide-tree-sitter-nix,
+      blink-cmp,
     }:
     let
       systems = [
@@ -32,8 +36,10 @@
 
           appName = "nvim-flake";
 
+          blink-cmp-plugin = blink-cmp.packages.${system}.blink-cmp;
+
           callLocal = pkgs.newScope {
-            inherit pkgs appName system numtide-tree-sitter-nix;
+            inherit pkgs appName system numtide-tree-sitter-nix blink-cmp-plugin;
           };
 
           binPaths = callLocal ./nix/binaries.nix { };
@@ -62,8 +68,6 @@
             neovim
 
             git
-            lua51Packages.lua
-            lua51Packages.luarocks
 
             curl
             fd
