@@ -1,16 +1,14 @@
 return {
     {
-        -- opens the telescope file_browser as a modal floating explorer rooted
-        -- at cwd (project root); Esc/<C-c> closes it (it is a modal, not the
-        -- old persistent vertical tree toggle). Overrides built-in normal-mode
-        -- <C-n> (move cursor down one line, maintaining column) - consciously
-        -- shadowed
+        -- toggles the mini.files floating columns explorer rooted at cwd
+        -- (last-used state per cwd); a second press or q closes it. Overrides
+        -- built-in normal-mode <C-n> (move cursor down one line, maintaining
+        -- column) - consciously shadowed
         keys = "<C-n>",
         command = function()
-            require("telescope").extensions.file_browser.file_browser({
-                path = vim.fn.getcwd(),
-                theme = "dropdown",
-            })
+            if require("mini.files").close() == nil then
+                require("mini.files").open()
+            end
         end,
         opts = { silent = true },
     },

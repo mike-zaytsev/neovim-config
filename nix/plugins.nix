@@ -6,10 +6,9 @@
 pkgs.writeTextDir "${appName}/lua/config/nix_plugins.lua" ''
   return {
       "${pkgs.vimPlugins.plenary-nvim}",
+      "${pkgs.vimPlugins.mini-nvim}",
       "${pkgs.vimPlugins.nvim-web-devicons}",
       "${pkgs.vimPlugins.telescope-nvim}",
-      "${pkgs.vimPlugins.telescope-ui-select-nvim}",
-      "${pkgs.vimPlugins.telescope-file-browser-nvim}",
       "${blink-cmp-plugin}",
       "${pkgs.vimPlugins.lualine-nvim}",
       "${pkgs.vimPlugins.catppuccin-nvim}",
