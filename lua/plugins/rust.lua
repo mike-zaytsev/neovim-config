@@ -1,8 +1,7 @@
-return {
-    {
-        "mrcjkb/rustaceanvim",
-        version = "^6",
-        lazy = false,
-        ft = "rust",
+local binaries = require "config.binary_paths"
+
+vim.g.rustaceanvim = {
+    server = {
+        cmd = { binaries.rust_analyzer },
     },
 }

@@ -1,7 +1,11 @@
 return {
     {
         keys = "<C-n>",
-        command = ":NvimTreeToggle<CR>",
+        command = function()
+            if require("mini.files").close() == nil then
+                require("mini.files").open()
+            end
+        end,
         opts = { silent = true },
     },
     {
@@ -11,7 +15,7 @@ return {
         end,
     },
     {
-        keys = "K",
+        keys = "<leader>k",
         command = vim.lsp.buf.hover,
     },
 }

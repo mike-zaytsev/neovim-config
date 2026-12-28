@@ -1,0 +1,10 @@
+-- plugin setup in dependency order
+require("plugins.rust")
+require("plugins.blink")
+require("plugins.debug")
+require("plugins.telescope")
+require("plugins.mini")
+require("plugins.lualine")
+require("plugins.lspconfig")
+require("plugins.cmake")
+require("plugins.typescript")

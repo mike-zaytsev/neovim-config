@@ -1,9 +1,5 @@
-return {
-    {
-        "nvim-lualine/lualine.nvim",
-        dependencies = { "nvim-tree/nvim-web-devicons" },
-        opts = {
-            theme = "nightfly",
-        },
+require("lualine").setup({
+    options = {
+        theme = "moonfly",
     },
-}
+})

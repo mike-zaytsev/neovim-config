@@ -1,9 +1,9 @@
 local autoformat_enabled = true
 
-vim.api.nvim_create_autocmd("BufWrite", {
+vim.api.nvim_create_autocmd("BufWritePre", {
     callback = function()
         if autoformat_enabled then
-            vim.lsp.buf.format()
+            vim.lsp.buf.format({ async = false })
         end
     end,
 })

@@ -7,6 +7,9 @@
       url = "github:numtide/tree-sitter-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    blink-cmp = {
+      url = "github:Saghen/blink.cmp/v1.10.2";
+    };
   };
 
   outputs =
@@ -14,6 +17,7 @@
       self,
       nixpkgs,
       numtide-tree-sitter-nix,
+      blink-cmp,
     }:
     let
       systems = [
@@ -32,13 +36,17 @@
 
           appName = "nvim-flake";
 
+          blink-cmp-plugin = blink-cmp.packages.${system}.blink-cmp;
+
           callLocal = pkgs.newScope {
-            inherit pkgs appName system numtide-tree-sitter-nix;
+            inherit pkgs appName system numtide-tree-sitter-nix blink-cmp-plugin;
           };
 
           binPaths = callLocal ./nix/binaries.nix { };
 
           treeSitter = callLocal ./nix/tree-sitter.nix { };
+
+          pluginPaths = callLocal ./nix/plugins.nix { };
 
           configTree = pkgs.runCommand "nvim-config-tree" { } ''
             mkdir -p "$out/${appName}"
@@ -53,6 +61,7 @@
               binPaths
               treeSitter.parsers
               treeSitter.queries
+              pluginPaths
             ];
           };
         in
@@ -62,20 +71,22 @@
             neovim
 
             git
-            lua51Packages.lua
-            lua51Packages.luarocks
 
             curl
             fd
             gnutar
             ripgrep
             tree-sitter
+            ninja
           ];
           runtimeEnv = {
             NVIM_APPNAME = appName;
-            XDG_CONFIG_HOME = configHome;
           };
           text = ''
+            if [ -n "''${XDG_CONFIG_HOME:-}" ]; then
+              export NVIM_ORIG_XDG_CONFIG_HOME="$XDG_CONFIG_HOME"
+            fi
+            export XDG_CONFIG_HOME=${configHome}
             exec ${pkgs.neovim}/bin/nvim "$@"
           '';
         };
