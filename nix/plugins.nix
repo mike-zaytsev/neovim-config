@@ -7,7 +7,6 @@ pkgs.writeTextDir "${appName}/lua/config/nix_plugins.lua" ''
   return {
       "${pkgs.vimPlugins.plenary-nvim}",
       "${pkgs.vimPlugins.nvim-web-devicons}",
-      "${pkgs.vimPlugins.nvim-nio}",
       "${pkgs.vimPlugins.telescope-nvim}",
       "${pkgs.vimPlugins.telescope-ui-select-nvim}",
       "${pkgs.vimPlugins.telescope-file-browser-nvim}",
@@ -19,7 +18,7 @@ pkgs.writeTextDir "${appName}/lua/config/nix_plugins.lua" ''
       "${pkgs.vimPlugins.rustaceanvim}",
       "${pkgs.vimPlugins.cmake-tools-nvim}",
       "${pkgs.vimPlugins.nvim-dap}",
-      "${pkgs.vimPlugins.nvim-dap-ui}",
+      "${pkgs.vimPlugins.nvim-dap-view}",
       "${pkgs.vimPlugins.typescript-tools-nvim}",
       "${pkgs.vimPlugins.nvim-lspconfig}",
   }

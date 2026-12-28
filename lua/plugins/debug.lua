@@ -122,17 +122,8 @@ dap.configurations.c = {
     cpp_config,
 }
 
-local dapui = require("dapui")
-dapui.setup()
-
-local open_ui = function()
-    dapui.open()
-end
-local close_ui = function()
-    dapui.close()
-end
-
-dap.listeners.before["attach"]["dapui-config"] = open_ui
-dap.listeners.before["launch"]["dapui-config"] = open_ui
-dap.listeners.after["event_exited"]["dapui-config"] = close_ui
-dap.listeners.after["event_terminated"]["dapui-config"] = close_ui
+-- nvim-dap-view replaces nvim-dap-ui; auto_toggle opens the views window when
+-- a session starts and closes it when all sessions finish
+require("dap-view").setup({
+    auto_toggle = true,
+})
