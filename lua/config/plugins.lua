@@ -1,5 +1,4 @@
--- plugin setup, in dependency order; see plugins_init.lua for how the
--- plugins reach the runtimepath
+-- plugin setup in dependency order
 require("plugins.rust")
 require("plugins.blink")
 require("plugins.debug")

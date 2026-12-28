@@ -122,8 +122,6 @@ dap.configurations.c = {
     cpp_config,
 }
 
--- nvim-dap-view replaces nvim-dap-ui; auto_toggle opens the views window when
--- a session starts and closes it when all sessions finish
 require("dap-view").setup({
     auto_toggle = true,
 })

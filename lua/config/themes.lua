@@ -18,7 +18,6 @@ local themes = {
 
 local function set_theme(theme)
     vim.cmd.colorscheme(theme.name)
-    pcall(require("lualine").setup, { options = { theme = theme.name } })
 end
 
 local function select_theme()
