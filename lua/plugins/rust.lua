@@ -5,10 +5,3 @@ vim.g.rustaceanvim = {
         cmd = { binaries.rust_analyzer },
     },
 }
-
-return {
-    {
-        "mrcjkb/rustaceanvim",
-        ft = "rust",
-    },
-}

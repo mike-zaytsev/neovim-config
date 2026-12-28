@@ -46,6 +46,8 @@
 
           treeSitter = callLocal ./nix/tree-sitter.nix { };
 
+          pluginPaths = callLocal ./nix/plugins.nix { };
+
           configTree = pkgs.runCommand "nvim-config-tree" { } ''
             mkdir -p "$out/${appName}"
             cp ${./init.lua} "$out/${appName}/init.lua"
@@ -59,6 +61,7 @@
               binPaths
               treeSitter.parsers
               treeSitter.queries
+              pluginPaths
             ];
           };
         in

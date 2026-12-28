@@ -1,5 +1,4 @@
 ---@class BinaryPaths
----@field blink_dir string
 ---@field clangd string
 ---@field cmake_language_server string
 ---@field gopls string
